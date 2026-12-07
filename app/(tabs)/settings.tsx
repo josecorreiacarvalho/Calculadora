@@ -106,7 +106,7 @@ async function alterarPreferencia(
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        <View style={{ transform: [{ translateY: 8 }], marginBottom: 45 }}>
+        <View style={{ transform: [{ translateY: 8 }], marginBottom: 48 }}>
           <Text style={styles.eyebrow}>CALCULADORA</Text>
           <Text style={styles.title}>Ajustes</Text>
           <Text style={styles.subtitle}>Sua calculadora, do seu jeito</Text>

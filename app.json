@@ -28,9 +28,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#354352",
-          "image": "./assets/images/calculadora-icon.png",
-          "imageWidth": 120
+          "image": "./assets/images/calculadora-fundo.png"
         }
       ],
       "expo-font",
