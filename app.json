@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Calculadora",
+    "slug": "Calculadora",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/calculadora-icon.png",
+    "scheme": "calculadora",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": "./assets/images/calculadora-icon.png"
+    },
+    "android": {
+      "package": "com.joseccarvalho.calculadora",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#354352",
+        "foregroundImage": "./assets/images/calculadora-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "server",
+      "favicon": "./assets/images/calculadora-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#354352",
+          "image": "./assets/images/calculadora-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
