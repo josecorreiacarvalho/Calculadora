@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Image,
   Pressable,
@@ -7,10 +7,18 @@ import {
   Text,
   View,
   Modal,
+  Switch,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import Constants from "expo-constants";
+import {
+  carregarPreferencias,
+  salvarPreferencias,
+  preferenciasPadrao,
+  type Preferencias,
+} from "../../lib/preferences";
+
 const guides = [
   {
     id: "basic",
@@ -70,6 +78,27 @@ const guides = [
 export default function SettingsScreen() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [preferencias, setPreferencias] =
+  useState<Preferencias>(preferenciasPadrao);
+
+useEffect(() => {
+  carregarPreferencias()
+    .then(setPreferencias)
+    .catch(console.error);
+}, []);
+
+async function alterarPreferencia(
+  chave: keyof Preferencias,
+  valor: boolean
+) {
+  const novas = {
+    ...preferencias,
+    [chave]: valor,
+  };
+
+  setPreferencias(novas);
+  await salvarPreferencias(novas);
+}
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "left", "right"]}>
@@ -98,6 +127,69 @@ export default function SettingsScreen() {
           </Text>
         </Pressable>
 
+        <View style={styles.card}>
+  <Text style={styles.cardTitle}>Preferências</Text>
+
+  <View style={styles.preferenceRow}>
+    <Ionicons
+      name="phone-portrait-outline"
+      size={24}
+      color="#BAE6FD"
+    />
+
+    <View style={styles.preferenceText}>
+      <Text style={styles.preferenceTitle}>
+        Vibração nas teclas
+      </Text>
+      <Text style={styles.preferenceSubtitle}>
+        Resposta tátil ao digitar
+      </Text>
+    </View>
+
+    <Switch
+      value={preferencias.vibracao}
+      onValueChange={(valor) =>
+        alterarPreferencia("vibracao", valor)
+      }
+      trackColor={{
+        false: "#526477",
+        true: "#268BD9",
+      }}
+      thumbColor="#F1F5F9"
+    />
+  </View>
+
+  <View style={styles.preferenceDivider} />
+
+  <View style={styles.preferenceRow}>
+    <Ionicons
+      name="volume-medium-outline"
+      size={24}
+      color="#BAE6FD"
+    />
+
+    <View style={styles.preferenceText}>
+      <Text style={styles.preferenceTitle}>
+        Som das teclas
+      </Text>
+      <Text style={styles.preferenceSubtitle}>
+        Som ao pressionar os botões
+      </Text>
+    </View>
+
+    <Switch
+      value={preferencias.som}
+      onValueChange={(valor) =>
+        alterarPreferencia("som", valor)
+      }
+      trackColor={{
+        false: "#526477",
+        true: "#268BD9",
+      }}
+      thumbColor="#F1F5F9"
+    />
+  </View>
+</View>
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Sobre o aplicativo</Text>
           <Text style={styles.body}>
@@ -198,7 +290,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
   },
   content: {
-    padding: 18,
+    paddingHorizontal: 12,
     paddingTop: 40,
     paddingBottom: 28,
     gap: 16,
@@ -213,7 +305,7 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
   },
   title: {
-    color: "#34485C",
+    color: "#BAE6FD",
     fontFamily: "Poppins_600SemiBold",
     fontSize: 24,
     marginTop: 4,
@@ -227,11 +319,41 @@ const styles = StyleSheet.create({
   card: {
     padding: 16,
     gap: 12,
+    paddingVertical: 28,
     borderRadius: 20,
-    backgroundColor: "rgba(55,72,90,0.70)",
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.75)",
+    borderColor: "rgba(185, 215, 240, 0.65)",
+    elevation: 0,
+    shadowOpacity: 0,
   },
+  preferenceRow: {
+  flexDirection: "row",
+  alignItems: "center",
+  gap: 10,
+},
+
+preferenceText: {
+  flex: 1,
+},
+
+preferenceTitle: {
+  color: "#F1F5F9",
+  fontFamily: "Poppins_500Medium",
+  fontSize: 13,
+},
+
+preferenceSubtitle: {
+  color: "#CBD5E1",
+  fontFamily: "Poppins_400Regular",
+  fontSize: 10,
+  marginTop: 2,
+},
+
+preferenceDivider: {
+  height: 1,
+  backgroundColor: "rgba(185, 215, 240, 0.20)",
+},
   heading: {
     flexDirection: "row",
     alignItems: "center",
@@ -258,12 +380,14 @@ const styles = StyleSheet.create({
   profile: {
     padding: 16,
     borderRadius: 20,
-    backgroundColor: "rgba(55,72,90,0.70)",
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.75)",
+    borderColor: "rgba(185, 215, 240, 0.65)",
     flexDirection: "row",
     alignItems: "center",
     gap: 14,
+    elevation: 0,
+    shadowOpacity: 0,
   },
   profileText: {
     flex: 1,
@@ -309,10 +433,10 @@ const styles = StyleSheet.create({
   modalPanel: {
     maxHeight: "100%",
     flexShrink: 1,
-    backgroundColor: "#354352",
+    backgroundColor: "#142B43",
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.75)",
+    borderColor: "rgba(185, 215, 240, 0.65)",
     overflow: "hidden",
   },
   modalHeader: {

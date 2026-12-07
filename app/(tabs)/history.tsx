@@ -29,7 +29,7 @@ export default function HistoryScreen() {
   const [target, setTarget] = useState<string[] | null>(null),
     [error, setError] = useState<string | null>(null);
   const lock = useRef(false);
-  
+
   useFocusEffect(
     useCallback(() => {
       let active = true,
@@ -216,7 +216,8 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
   },
   header: {
-    padding: 18,
+    paddingHorizontal: 12,
+    paddingVertical: 18,
     gap: 6,
   },
   eyebrow: {
@@ -232,7 +233,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   title: {
-    color: "#34485C",
+    color: "#BAE6FD",
     fontFamily: "Poppins_600SemiBold",
     fontSize: 24,
   },
@@ -248,9 +249,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 10,
     borderRadius: 12,
-    backgroundColor: "rgba(55,72,90,0.70)",
+    backgroundColor: "#354E66",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.65)",
+    borderTopColor: "#B4CCDF",
+    borderLeftColor: "#7895AE",
+    borderRightColor: "#29435B",
+    borderBottomColor: "#102438",
+    borderBottomWidth: 4,
   },
   clearText: {
     color: "#F1F5F9",
@@ -258,7 +263,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   list: {
-    paddingHorizontal: 18,
+    paddingHorizontal: 12,
     paddingBottom: 0,
     gap: 10,
     width: "100%",
@@ -269,10 +274,12 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 0,
     borderRadius: 20,
-    backgroundColor: "rgba(35,48,63,0.60)",
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
+    borderColor: "rgba(185, 215, 240, 0.65)",
     minHeight: 145,
+    elevation: 0,
+    shadowOpacity: 0,
   },
   cardTop: {
     flexDirection: "row",
@@ -308,7 +315,9 @@ const styles = StyleSheet.create({
     gap: 12,
     alignItems: "center",
     borderRadius: 20,
-    backgroundColor: "rgba(55,72,90,0.70)",
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
+    borderWidth: 1,
+    borderColor: "rgba(185, 215, 240, 0.65)",
   },
   cardTitle: {
     color: "#F1F5F9",
@@ -328,12 +337,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   dialog: {
-    backgroundColor: "#3B4D61",
+    backgroundColor: "rgba(15, 35, 58, 0.95)",
     borderRadius: 22,
     padding: 22,
     gap: 16,
     borderWidth: 1,
-    borderColor: "#A8B7CB",
+    borderColor: "rgba(185, 215, 240, 0.65)",
   },
   confirm: {
     padding: 13,

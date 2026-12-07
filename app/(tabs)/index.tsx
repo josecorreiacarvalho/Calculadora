@@ -16,6 +16,9 @@ import {
   initialCalculatorState,
   pressCalculatorKey,
 } from "../../lib/calculation";
+import { LinearGradient } from "expo-linear-gradient";
+import { feedbackTecla } from "../../lib/feedback";
+
 const rows = [
   ["C", "⌫", "%", "÷"],
   ["7", "8", "9", "×"],
@@ -110,7 +113,10 @@ export default function CalculatorScreen() {
                     accessibilityRole="button"
                     accessibilityLabel={labels[key] ?? key}
                     android_ripple={{ color: "rgba(50,100,140,0.15)" }}
-                    onPress={() => press(key)}
+                    onPress={() => {
+                      void feedbackTecla();
+                      press(key);
+                    }}
                     style={({ pressed }) => [
                       styles.key,
                       { minHeight: keyHeight },
@@ -119,6 +125,19 @@ export default function CalculatorScreen() {
                       pressed && styles.pressed,
                     ]}
                   >
+                    <LinearGradient
+                      pointerEvents="none"
+                      colors={
+                        key === "="
+                          ? ["#65C5FF", "#268BD9", "#07529B"]
+                          : operator
+                            ? ["#789CB9", "#426B90", "#294761"]
+                            : ["#657D94", "#354E66", "#23384D"]
+                      }
+                      locations={[0, 0.45, 1]}
+                      style={styles.keySurface}
+                    />
+
                     {key === "⌫" ? (
                       <Ionicons
                         name="backspace-outline"
@@ -157,13 +176,15 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 550,
     alignSelf: "center",
-    paddingHorizontal: 18,
+    paddingHorizontal: 12,
     paddingTop: 14,
     paddingBottom: 18,
     justifyContent: "space-between",
     gap: 18,
   },
-  header: { gap: 4 },
+  header: {
+    gap: 4,
+  },
   eyebrow: {
     color: "#CBD5E1",
     fontFamily: "Poppins_500Medium",
@@ -171,7 +192,7 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
   },
   title: {
-    color: "#34485C",
+    color: "#BAE6FD",
     fontFamily: "Poppins_600SemiBold",
     fontSize: 24,
     marginTop: 12,
@@ -187,13 +208,15 @@ const styles = StyleSheet.create({
     marginTop: 22,
   },
   display: {
-    backgroundColor: "rgba(35, 48, 63, 0.60)",
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
-    borderRadius: 24,
+    borderColor: "rgba(185, 215, 240, 0.65)",
+    borderRadius: 20,
     paddingHorizontal: 20,
     paddingVertical: 16,
     minHeight: 160,
+    elevation: 0,
+    shadowOpacity: 0,
   },
   mode: {
     color: "#3D739B",
@@ -241,14 +264,22 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
-    backgroundColor: "rgba(55, 72, 90, 0.70)",
+    borderTopColor: "#B4CCDF",
+    borderLeftColor: "#7895AE",
+    borderRightColor: "#29435B",
+    borderBottomColor: "#102438",
+    borderBottomWidth: 4,
+    backgroundColor: "#23384D",
     overflow: "hidden",
     elevation: 0,
-    shadowColor: "#243B52",
-    shadowOpacity: 0,
-    shadowRadius: 3,
-    shadowOffset: { width: 0, height: 2 },
+  },
+  keySurface: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    borderRadius: 17,
   },
   keyText: {
     color: "#F1F5F9",
@@ -256,7 +287,7 @@ const styles = StyleSheet.create({
     fontSize: 27,
   },
   operator: {
-    backgroundColor: "rgba(77, 111, 139, 0.80)",
+    backgroundColor: "rgba(65, 105, 145, 0.85)",
   },
   operatorText: {
     color: "#BAE6FD",
@@ -265,6 +296,9 @@ const styles = StyleSheet.create({
   equals: {
     backgroundColor: "#267CB7",
     borderColor: "#72B7E3",
+    borderTopColor: "#A4D8FF",
+    borderBottomColor: "#124D80",
+    borderBottomWidth: 4,
   },
   equalText: {
     color: "#FFFFFF",
@@ -275,7 +309,8 @@ const styles = StyleSheet.create({
     fontSize: 24,
   },
   pressed: {
-    opacity: 0.75,
-    transform: [{ scale: 0.96 }],
+    opacity: 0.9,
+    elevation: 1,
+    transform: [{ translateY: 2 }],
   },
 });

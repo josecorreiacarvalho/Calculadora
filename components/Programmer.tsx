@@ -10,6 +10,9 @@ import {
   pressProgrammerKey,
   type NumberBase,
 } from "../lib/programmer";
+import { LinearGradient } from "expo-linear-gradient";
+import { feedbackTecla } from "../lib/feedback";
+
 const bases: { name: string; value: NumberBase }[] = [
   { name: "BIN", value: 2 },
   { name: "OCT", value: 8 },
@@ -85,9 +88,10 @@ export function Programmer({ toolbar }: { toolbar: ReactNode }) {
           {bases.map((base) => (
             <Pressable
               key={base.value}
-              onPress={() =>
-                setState((current) => changeBase(current, base.value))
-              }
+              onPress={() => {
+                void feedbackTecla();
+                setState((current) => changeBase(current, base.value));
+              }}
               style={[
                 styles.key,
                 styles.operator,
@@ -125,15 +129,34 @@ export function Programmer({ toolbar }: { toolbar: ReactNode }) {
                         ? "Apagar último dígito"
                         : key
                   }
-                  onPress={() => press(token)}
+                  onPress={() => {
+                    void feedbackTecla();
+                    press(token);
+                  }}
                   style={({ pressed }) => [
                     styles.key,
                     !digit && styles.operator,
                     key === "=" && styles.equals,
                     !allowed && styles.disabled,
-                    pressed && { opacity: 0.7 },
+                    pressed && {
+                      opacity: 0.9,
+                      transform: [{ translateY: 2 }],
+                    },
                   ]}
                 >
+                  <LinearGradient
+                    pointerEvents="none"
+                    colors={
+                      key === "="
+                        ? ["#65C5FF", "#268BD9", "#07529B"]
+                        : !digit
+                          ? ["#789CB9", "#426B90", "#294761"]
+                          : ["#657D94", "#354E66", "#23384D"]
+                    }
+                    locations={[0, 0.45, 1]}
+                    style={styles.keySurface}
+                  />
+
                   {key === "⌫" ? (
                     <Ionicons
                       name="backspace-outline"
@@ -162,7 +185,7 @@ export function Programmer({ toolbar }: { toolbar: ReactNode }) {
 }
 const styles = StyleSheet.create({
   content: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 12,
     paddingTop: 10,
     paddingBottom: 12,
     width: "100%",
@@ -177,22 +200,24 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
   },
   title: {
-    color: "#34485C",
+    color: "#BAE6FD",
     fontFamily: "Poppins_600SemiBold",
     fontSize: 21,
   },
   subtitle: {
-    color: "#34485C",
+    color: "#CBD5E1",
     fontFamily: "Poppins_400Regular",
     fontSize: 12,
   },
   display: {
-    backgroundColor: "rgba(35,48,63,0.60)",
-    borderRadius: 24,
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
+    borderColor: "rgba(185, 215, 240, 0.65)",
     paddingHorizontal: 14,
     paddingVertical: 10,
+    elevation: 0,
+    shadowOpacity: 0,
   },
   mode: {
     color: "#CBD5E1",
@@ -219,8 +244,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   active: {
-    backgroundColor: "rgba(77,111,139,0.95)",
-    borderColor: "#BAE6FD",
+    backgroundColor: "#267CB7",
+    borderColor: "#72B7E3",
+    borderTopColor: "#A4D8FF",
+    borderBottomColor: "#124D80",
   },
   smallTextLabel: {
     color: "#BAE6FD",
@@ -241,16 +268,34 @@ const styles = StyleSheet.create({
     minHeight: 44,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
     borderRadius: 14,
-    backgroundColor: "rgba(55,72,90,0.70)",
+    borderWidth: 1,
+    borderTopColor: "#B4CCDF",
+    borderLeftColor: "#7895AE",
+    borderRightColor: "#29435B",
+    borderBottomColor: "#102438",
+    borderBottomWidth: 4,
+    backgroundColor: "#23384D",
+    overflow: "hidden",
+    elevation: 0,
+  },
+  keySurface: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    borderRadius: 13,
   },
   operator: {
     backgroundColor: "rgba(77,111,139,0.80)",
   },
   equals: {
     backgroundColor: "#267CB7",
+    borderColor: "#72B7E3",
+    borderTopColor: "#A4D8FF",
+    borderBottomColor: "#124D80",
+    borderBottomWidth: 4,
   },
   disabled: {
     opacity: 0.28,

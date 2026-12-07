@@ -11,6 +11,9 @@ import {
   pressScientificKey,
   type AngleMode,
 } from "../../lib/scientific";
+import { LinearGradient } from "expo-linear-gradient";
+import { feedbackTecla } from "../../lib/feedback";
+
 function ScientificCalculator({
   mode,
   inverse,
@@ -131,7 +134,10 @@ function ScientificCalculator({
                     key={key}
                     accessibilityRole="button"
                     accessibilityLabel={accessible[key] ?? key}
-                    onPress={() => press(key)}
+                    onPress={() => {
+                      void feedbackTecla();
+                      press(key);
+                    }}
                     style={({ pressed }) => [
                       styles.key,
                       operator && styles.operator,
@@ -139,6 +145,19 @@ function ScientificCalculator({
                       pressed && styles.pressed,
                     ]}
                   >
+                    <LinearGradient
+                      pointerEvents="none"
+                      colors={
+                        key === "="
+                          ? ["#65C5FF", "#268BD9", "#07529B"]
+                          : operator
+                            ? ["#789CB9", "#426B90", "#294761"]
+                            : ["#657D94", "#354E66", "#23384D"]
+                      }
+                      locations={[0, 0.45, 1]}
+                      style={styles.keySurface}
+                    />
+
                     {key === "⌫" ? (
                       <Ionicons
                         name="backspace-outline"
@@ -257,7 +276,8 @@ const styles = StyleSheet.create({
     width: "100%",
     maxWidth: 550,
     alignSelf: "center",
-    padding: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 16,
     gap: 14,
   },
   eyebrow: {
@@ -267,7 +287,7 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
   },
   title: {
-    color: "#34485C",
+    color: "#BAE6FD",
     fontFamily: "Poppins_600SemiBold",
     fontSize: 23,
     marginTop: 4,
@@ -286,13 +306,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 3,
     paddingVertical: 8,
     borderRadius: 12,
-    backgroundColor: "rgba(55,72,90,0.70)",
+    backgroundColor: "#354E66",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.60)",
+    borderTopColor: "#B4CCDF",
+    borderLeftColor: "#7895AE",
+    borderRightColor: "#29435B",
+    borderBottomColor: "#102438",
+    borderBottomWidth: 4,
+    overflow: "hidden",
+    elevation: 0,
   },
   modeActive: {
-    backgroundColor: "rgba(77,111,139,0.95)",
-    borderColor: "#BAE6FD",
+    backgroundColor: "#267CB7",
+    borderColor: "#72B7E3",
+    borderTopColor: "#A4D8FF",
+    borderBottomColor: "#124D80",
   },
   modeText: {
     color: "#F1F5F9",
@@ -300,13 +328,15 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   display: {
-    backgroundColor: "rgba(35,48,63,0.60)",
+    backgroundColor: "rgba(15, 35, 58, 0.65)",
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
-    borderRadius: 24,
+    borderColor: "rgba(185, 215, 240, 0.65)",
+    borderRadius: 20,
     paddingHorizontal: 18,
     paddingVertical: 14,
     minHeight: 145,
+    elevation: 0,
+    shadowOpacity: 0,
   },
   modeLabel: {
     color: "#CBD5E1",
@@ -353,10 +383,24 @@ const styles = StyleSheet.create({
     minHeight: 51,
     borderRadius: 15,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.85)",
-    backgroundColor: "rgba(55,72,90,0.70)",
+    borderTopColor: "#B4CCDF",
+    borderLeftColor: "#7895AE",
+    borderRightColor: "#29435B",
+    borderBottomColor: "#102438",
+    borderBottomWidth: 4,
+    backgroundColor: "#23384D",
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+    elevation: 0,
+  },
+  keySurface: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    borderRadius: 14,
   },
   keyText: {
     color: "#F1F5F9",
@@ -375,6 +419,9 @@ const styles = StyleSheet.create({
   equals: {
     backgroundColor: "#267CB7",
     borderColor: "#72B7E3",
+    borderTopColor: "#A4D8FF",
+    borderBottomColor: "#124D80",
+    borderBottomWidth: 4,
   },
   equalText: {
     color: "#FFFFFF",
@@ -384,8 +431,8 @@ const styles = StyleSheet.create({
     color: "#FDA4AF",
   },
   pressed: {
-    opacity: 0.75,
-    transform: [{ scale: 0.96 }],
+    opacity: 0.9,
+    transform: [{ translateY: 2 }],
   },
   hint: {
     fontFamily: "Poppins_400Regular",

@@ -38,6 +38,7 @@ export default function TabLayout() {
 
         tabBarLabelStyle: {
           fontSize: 10,
+          fontFamily: "Poppins_500Medium",
         },
       }}
     >
