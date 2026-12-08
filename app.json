@@ -26,11 +26,11 @@
     "plugins": [
       "expo-router",
       [
-        "expo-splash-screen",
-        {
-          "image": "./assets/images/calculadora-fundo.png"
-        }
-      ],
+  "expo-splash-screen",
+  {
+    "backgroundColor": "#354352"
+  }
+],
       "expo-font",
       "expo-audio"
     ],

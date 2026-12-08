@@ -6,9 +6,15 @@ import {
   useFonts,
 } from "@expo-google-fonts/poppins";
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { useEffect, useState } from "react";
 import { ImageBackground, StyleSheet } from "react-native";
 
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 export default function RootLayout() {
+  const [imageReady, setImageReady] = useState(false);
+
   const [loaded, error] = useFonts({
     Poppins_400Regular,
     Poppins_500Medium,
@@ -16,20 +22,29 @@ export default function RootLayout() {
     Poppins_700Bold,
   });
 
-  if (!loaded && !error) return null;
+  useEffect(() => {
+    if (imageReady) {
+      SplashScreen.hideAsync().catch(() => {});
+    }
+  }, [imageReady]);
 
   return (
     <ImageBackground
       source={require("../assets/images/calculadora-fundo.png")}
       style={styles.background}
       resizeMode="cover"
+      onLoadEnd={() => setImageReady(true)}
     >
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: "transparent" },
-        }}
-      />
+      {imageReady && (loaded || error) && (
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: "transparent",
+            },
+          }}
+        />
+      )}
     </ImageBackground>
   );
 }
